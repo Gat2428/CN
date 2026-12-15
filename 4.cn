@@ -1,0 +1,92 @@
+1. Router0 – Complete Configuration
+Open Router0 → CLI and enter:
+enable
+configure terminal
+
+interface GigabitEthernet0/0
+ip address 192.168.1.1 255.255.255.0
+no shutdown
+exit
+
+interface GigabitEthernet0/1
+ip address 10.0.0.1 255.255.255.0
+no shutdown
+exit
+
+ip route 192.168.2.0 255.255.255.0 10.0.0.2
+
+end
+copy running-config startup-config
+
+Press Enter when prompted for the destination filename.
+2. Router1 – Complete Configuration
+Open Router1 → CLI and enter:
+enable
+configure terminal
+
+interface GigabitEthernet0/0
+no ip address
+exit
+
+interface GigabitEthernet0/1
+no ip address
+exit
+
+interface GigabitEthernet0/0
+ip address 10.0.0.2 255.255.255.0
+no shutdown
+exit
+
+interface GigabitEthernet0/1
+ip address 192.168.2.1 255.255.255.0
+no shutdown
+exit
+
+ip route 192.168.1.0 255.255.255.0 10.0.0.1
+
+end
+copy running-config startup-config
+
+Press Enter when prompted.
+3. PC0 – IP Configuration
+Go to PC0 → Desktop → IP Configuration.
+Field	Value
+IP Address	192.168.1.10
+Subnet Mask	255.255.255.0
+Default Gateway	192.168.1.1
+4. PC1 – IP Configuration
+Go to PC1 → Desktop → IP Configuration.
+Field	Value
+IP Address	192.168.2.10
+Subnet Mask	255.255.255.0
+Default Gateway	192.168.2.1
+5. Verify Router0
+enable
+show ip interface brief
+show ip route
+
+6. Verify Router1
+enable
+show ip interface brief
+show ip route
+
+Both router interfaces should show up/up.
+7. Test PC-to-PC Communication
+Open PC0 → Desktop → Command Prompt.
+
+Execute:
+ping 192.168.2.10
+
+Expected successful output:
+Reply from 192.168.2.10
+Reply from 192.168.2.10
+Reply from 192.168.2.10
+Reply from 192.168.2.10
+
+8. Send the actual message
+1. Select Simulation Mode.
+2. Click Add Simple PDU (envelope icon).
+3. Click PC0.
+4. Click PC1.
+5. Check the Event List.
+Expected result: Successful (green check mark).
